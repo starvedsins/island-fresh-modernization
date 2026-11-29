@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#06525c">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#06525c">
+  <title>Symposium Presentation Deck · Island Fresh Business Modernisation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f9f8;
+      --surface: #ebf0ee;
+      --card: #ffffff;
+      --ink: #06525c;
+      --text: #131416;
+      --muted: #4b5557;
+      --border: #dce4e2;
+      --warn-bg: #fffbeb;
+      --warn-ink: #92400e;
+      --pos-bg: #dcfae5;
+      --pos-ink: #04250e;
+      --chart-1: #06525c;
+      --grid: #e2e8e7;
+      --axis-ink: #565e60;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100dvh;
+      font-family: "Public Sans", system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      -webkit-tap-highlight-color: transparent;
+      overflow: hidden;
+    }
+    .deck-shell {
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+    .deck-topbar {
+      height: 52px;
+      padding: 0 24px;
+      background-color: var(--ink);
+      color: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .deck-topbar a {
+      color: var(--bg);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 10px;
+      background-color: rgba(247, 249, 248, 0.14);
+    }
+    .deck-stage {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: clamp(20px, 3.5vw, 48px);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .slide {
+      display: none;
+      width: min(1140px, 100%);
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      padding: clamp(24px, 4vw, 52px);
+    }
+    .slide.is-active {
+      display: block;
+    }
+    .slide-timing {
+      display: inline-block;
+      padding: 4px 10px;
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .slide h1, .slide h2 {
+      margin: 0 0 14px;
+      font-family: "Big Shoulders", sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      line-height: 0.92;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .slide-lead {
+      margin: 0 0 24px;
+      font-size: 1.125rem;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 72ch;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .panel {
+      padding: 20px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .panel h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    .panel p, .panel li {
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .panel ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .kpi-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-table th, .kpi-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .kpi-table th {
+      font-size: 0.8125rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .notice-box {
+      margin-top: 18px;
+      padding: 12px 16px;
+      background-color: var(--warn-bg);
+      border: 1px solid #fde68a;
+      color: var(--warn-ink);
+      font-size: 0.875rem;
+    }
+    .narration-box {
+      margin-top: 20px;
+      padding: 14px 18px;
+      background-color: var(--surface);
+      font-size: 0.875rem;
+      color: var(--ink);
+    }
+    .deck-controls {
+      height: 56px;
+      padding: 0 24px;
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .deck-btn {
+      min-height: 40px;
+      padding: 0 18px;
+      border: 0;
+      background-color: var(--ink);
+      color: var(--bg);
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 120ms var(--ease-out);
+    }
+    .deck-btn:active { transform: scale(0.97); }
+    .deck-btn[disabled] { opacity: 0.4; cursor: not-allowed; }
+    @media (max-width: 820px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-shell">
+    <header class="deck-topbar">
+      <strong>ISLAND FRESH · AI IN BUSINESS SYMPOSIUM DECK (CIT3021)</strong>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a href="../">Website</a>
+        <a href="../app/">POS &amp; Ops App</a>
+        <a href="../whatsapp/">WhatsApp Sandbox</a>
+        <a href="../hub/">Evaluator Hub</a>
+      </div>
+    </header>
+
+    <main class="deck-stage">
+      <!-- SLIDE 1 -->
+      <article class="slide is-active" data-slide="0">
+        <span class="slide-timing">Part 1 · Opening (20–30 sec)</span>
+        <h1>Island Fresh Grocery &amp; Variety Store</h1>
+        <p class="slide-lead">
+          Practical, affordable AI-enabled digital modernisation for a hypothetical family-owned neighbourhood grocery at 42 Burke Road, Spanish Town, St. Catherine, Jamaica.
+        </p>
+        <div class="grid-2">
+          <div class="panel">
+            <h3>Assumed Store Profile (Project Context)</h3>
+            <ul>
+              <li><strong>Footprint &amp; Staff:</strong> 1,800 sq. ft. · 10 employees (Owner/Manager, Cashiers, Stock Clerk)</li>
+              <li><strong>Hours:</strong> Monday – Saturday, 7:00 a.m. – 8:00 p.m. (Closed Sundays)</li>
+              <li><strong>Customers:</strong> Households, route-taxi/bus commuters, nearby workers, and small cookshops</li>
+              <li><strong>Assortment:</strong> 10 departments across staples, produce, dairy, chilled meats, beverages, and household care</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Participating Group Members (CIT3021)</h3>
+            <ul>
+              <li>Marlon Cockett</li>
+              <li>Keno Williams</li>
+              <li>Paris Scott</li>
+              <li>Nazir McDonald</li>
+              <li>Dominic Lawrence</li>
+            </ul>
+            <p style="margin-top:12px;font-size:13px;color:var(--muted)">
+              Disclosure: Store details, 28-day transactions, and KPI targets represent academic project assumptions and synthetic demo records, not verified company outcomes.
+            </p>
+          </div>
+        </div>
+        <div class="narration-box">
+          <strong>Presenter cue:</strong> Introduce Island Fresh on Burke Road in Spanish Town, frame its role serving daily commuters and households, and state clearly that all figures shown run on our synthetic Jamaica grocery dataset.
+        </div>
+      </article>
+
+      <!-- SLIDE 2 -->
+      <article class="slide" data-slide="1">
+        <span class="slide-timing">Part 2 · Problem &amp; Objective (45–60 sec)</span>
+        <h2>Seven Operational Pain Points Blocking Growth</h2>
+        <p class="slide-lead">
+          Manual counter habits disconnect every sale from the shelf, costing staff hours and causing avoidable stockouts on high-velocity Jamaican staples.
+        </p>
+        <div class="grid-3">
+          <div class="panel">
+            <h3>Disconnected Till (TPS Gap)</h3>
+            <p>Calculator &amp; paper receipts take 3–4 minutes per customer and never deduct shelf stock automatically.</p>
+          </div>
+          <div class="panel">
+            <h3>Blind Stock &amp; Stockouts</h3>
+            <p>50–60% assumed record accuracy and guesswork reordering cause 8–12 priority staple stockouts per week.</p>
+          </div>
+          <div class="panel">
+            <h3>Perishable Waste &amp; Expiry</h3>
+            <p>Dairy, bread, produce, and chilled meats lack batch expiry alerts, driving 4–6% avoidable spoilage.</p>
+          </div>
+          <div class="panel">
+            <h3>Scattered Supplier Orders</h3>
+            <p>Orders sit across phone calls and paper notes with no partial-delivery or PO approval tracking.</p>
+          </div>
+          <div class="panel">
+            <h3>Slow Daily Reconciliation</h3>
+            <p>End-of-day cash/sales tallying and performance reporting consume 90–120 minutes every evening.</p>
+          </div>
+          <div class="panel">
+            <h3>Unstructured Enquiries</h3>
+            <p>Customers call or WhatsApp to ask “Do you have Ackee or Serge Milk?” with no structured pickup queue.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 3 -->
+      <article class="slide" data-slide="2">
+        <span class="slide-timing">Part 3 · Connected Solution Stack &amp; MIS Theory (30–45 sec)</span>
+        <h2>One Shared Data Model Across Six Symposium Technologies</h2>
+        <p class="slide-lead">
+          Lightweight, modular modernisation — intentionally excluding complex ERP, heavy CRM, or full online card e-commerce.
+        </p>
+        <div class="grid-3">
+          <div class="panel">
+            <h3>1. Store Operations App (TPS)</h3>
+            <p>Role-based POS checkout, barcode lookup, stock deduction, supplier POs, full/partial receiving, cycle counts, expiry watch, and offline queue sync.</p>
+          </div>
+          <div class="panel">
+            <h3>2. Promotional Website</h3>
+            <p>Mobile-first Burke Road catalogue showing live POS stock badges, hours, FAQ, and tear-off pickup slip.</p>
+          </div>
+          <div class="panel">
+            <h3>3. Grounded AI Chatbot</h3>
+            <p>Answers hours, policies, and live JMD demo availability; refuses to guess and escalates out-of-scope queries to staff.</p>
+          </div>
+          <div class="panel">
+            <h3>4. WhatsApp Sandbox (CRM-Lite)</h3>
+            <p>Opt-in customer pre-order capture, stock flag check, confirmation message, and 1-click load into POS checkout.</p>
+          </div>
+          <div class="panel">
+            <h3>5. Analytics Dashboard (MIS)</h3>
+            <p>28-day revenue, margins (Manager-only), top/slow movers, category bars, cycle-count accuracy %, and CSV export.</p>
+          </div>
+          <div class="panel">
+            <h3>6. AI Forecasting &amp; ABC (DSS)</h3>
+            <p>Advisory 6-day demand forecast, ABC Pareto tiers, market-basket pairs, automated closeout digest, and mandatory owner PO approval.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 4 -->
+      <article class="slide" data-slide="3">
+        <span class="slide-timing">Part 4 · Live Prototype Walkthrough Sequence (3–5 min)</span>
+        <h2>End-to-End Operational Loop (BPR in Action)</h2>
+        <p class="slide-lead">
+          Every transaction mutates one reconciled ledger (`openingStock + movements === qtyOnHand` across all 43 SKUs).
+        </p>
+        <div class="grid-2">
+          <div class="panel">
+            <h3>Core Operations Demo Steps</h3>
+            <ul>
+              <li><strong>Step 1 (POS Sale):</strong> Ring 3 lb Parboiled White Rice (`42 → 39 lb`, crossing `40 lb` minimum) + 2 Wata; issue JMD receipt.</li>
+              <li><strong>Step 2 (Low-Stock Trigger):</strong> System flags low-stock alert and drafts an advisory PO for Derrimon Bulk Staples.</li>
+              <li><strong>Step 3 (Owner Gate):</strong> Switch from Cashier (costs hidden) to Manager Marcia Campbell to review cost &amp; approve Draft PO.</li>
+              <li><strong>Step 4 (Receiving):</strong> Switch to Stock Clerk Andre Daley; post full or partial delivery on `PO-2026-084` / `PO-2026-083` to increment stock.</li>
+              <li><strong>Step 5 (Cycle Count &amp; Expiry):</strong> Log physical count variance with mandatory reason and action 4-day perishable batches.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Customer &amp; Offline Resilience Demo</h3>
+            <ul>
+              <li><strong>Website + Chatbot:</strong> Ask 5 test questions (hours, live stock, pre-order policy, credit refusal, unknown product escalation).</li>
+              <li><strong>WhatsApp Sandbox:</strong> Submit pickup slip (`WA-104x`), verify live shelf count on staff console, confirm bag, and load into POS.</li>
+              <li><strong>Outage Strategy:</strong> Toggle <em>Offline Queue Mode</em> in POS, complete cash sale locally, then click <em>Sync Queue</em> to reconcile.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 5 -->
+      <article class="slide" data-slide="4">
+        <span class="slide-timing">Part 5 · Live Seeded Dataset Snapshot (MIS / DSS)</span>
+        <h2>Live Metrics From Our 28-Day Synthetic Jamaica Dataset</h2>
+        <p class="slide-lead">
+          Rendered live from the same shared `store-db.json` powering the POS and Website.
+        </p>
+        <div class="grid-2">
+          <div class="panel">
+            <h3>28-Day Daily Revenue (JMD · Closed Sundays)</h3>
+            <div id="slide-rev-chart" style="width:100%;min-height:190px"></div>
+          </div>
+          <div class="panel">
+            <h3>Top Revenue Categories (JMD)</h3>
+            <div id="slide-cat-chart" style="width:100%"></div>
+          </div>
+        </div>
+        <div class="notice-box">
+          <strong>Responsible AI Safeguard:</strong> Demand forecasts use a transparent 24-day weighted moving average + Fri/Sat Spanish Town payday factor. They are strictly labelled advisory and cannot place autonomous supplier orders.
+        </div>
+      </article>
+
+      <!-- SLIDE 6 -->
+      <article class="slide" data-slide="5">
+        <span class="slide-timing">Part 6 · Business Value &amp; Anticipated Benefits (45–60 sec)</span>
+        <h2>Baseline Assumptions vs Proposed Modernisation Targets</h2>
+        <table class="kpi-table">
+          <thead>
+            <tr>
+              <th>Operational KPI</th>
+              <th>Project Baseline Assumption</th>
+              <th>Proposed Target</th>
+              <th>How the Prototype Measures It</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Inventory record accuracy</strong></td>
+              <td>50–60%</td>
+              <td><strong>90%+</strong> (monthly cycle counts)</td>
+              <td><code>1 − (|Actual − Expected| / Expected)</code> in Cycle Count Log</td>
+            </tr>
+            <tr>
+              <td><strong>Priority staple stockouts</strong></td>
+              <td>8–12 incidents / week</td>
+              <td><strong>Under 3 incidents / week</strong></td>
+              <td>Count of Class A staples crossing 0 or <code>minStock</code> in Threshold Strip</td>
+            </tr>
+            <tr>
+              <td><strong>Average checkout time</strong></td>
+              <td>3–4 minutes / customer</td>
+              <td><strong>Under 60 seconds / customer</strong></td>
+              <td>POS transaction timestamps + pre-packed WhatsApp pickup slips</td>
+            </tr>
+            <tr>
+              <td><strong>Daily sales reconciliation</strong></td>
+              <td>90–120 minutes</td>
+              <td><strong>10–15 minutes</strong></td>
+              <td>1-click Automated End-of-Day Sales &amp; Tender Digest</td>
+            </tr>
+            <tr>
+              <td><strong>Avoidable food spoilage</strong></td>
+              <td>4–6% of perishable sales</td>
+              <td><strong>Under 2.0%</strong></td>
+              <td>Spoilage adjustment value ÷ perishable revenue + 14-day Expiry Watchlist</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="notice-box">
+          <strong>Financial Estimate Disclosure:</strong> The CIT3021 project estimates a <strong>15.5-month payback period</strong> and <strong>114% three-year ROI</strong> based on assumed savings in spoilage, shrinkage, admin hours, and recovered stockouts. These are <strong>indicative project projections, not measured outcomes validated by this prototype</strong>.
+        </div>
+      </article>
+
+      <!-- SLIDE 7 -->
+      <article class="slide" data-slide="6">
+        <span class="slide-timing">Part 7 · Affordability, Phased Roadmap &amp; Closing (45–60 sec)</span>
+        <h2>Phased 18-Month Rollout &amp; Indicative JMD Cost Structure</h2>
+        <div class="grid-2">
+          <div class="panel">
+            <h3>Phase 1: Months 1–6 (Core Control)</h3>
+            <ul>
+              <li>Counter POS terminal, USB barcode scanner, receipt printer &amp; UPS battery backup</li>
+              <li>42+ core SKU catalogue, barcode labels &amp; digital supplier receiving</li>
+              <li>Minimum-stock thresholds on priority staples &amp; monthly cycle counts</li>
+            </ul>
+            <h3 style="margin-top:16px">Phase 2: Months 7–18 (Channels &amp; Intelligence)</h3>
+            <ul>
+              <li>Debit/Lynk integration &amp; structured WhatsApp pickup pre-orders</li>
+              <li>Owner mobile MIS dashboard &amp; supplier PO approval workflow</li>
+              <li>Advisory historical demand forecasting once 6+ months of clean POS data exist</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Indicative Project Budget Assumptions (JMD)</h3>
+            <ul>
+              <li><strong>Estimated Initial Setup:</strong> <code>J$1,150,000</code> (POS hardware, scanner, receipt printer, router/UPS, initial SKU onboarding &amp; staff training)</li>
+              <li><strong>Estimated Annual Operating Cost:</strong> <code>J$500,000 / yr</code> (broadband + LTE failover SIM, cloud hosting/software subscription, thermal paper &amp; hardware maintenance)</li>
+            </ul>
+            <p style="margin-top:14px;font-size:13px;color:var(--muted)">
+              Figures above are indicative project assumptions from the CIT3021 modernisation study for feasibility discussion.
+            </p>
+            <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+              <a href="../app/" class="deck-btn" style="text-decoration:none;display:inline-flex;align-items:center">Launch Live POS App →</a>
+              <a href="../" class="deck-btn" style="text-decoration:none;display:inline-flex;align-items:center;background:var(--surface);color:var(--ink)">Open Store Website →</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="deck-controls">
+      <button type="button" class="deck-btn" id="prev-slide" disabled>← Previous</button>
+      <span id="slide-counter" style="font-weight:600;font-variant-numeric:tabular-nums">Slide 1 of 7</span>
+      <button type="button" class="deck-btn" id="next-slide">Next →</button>
+    </footer>
+  </div>
+
+  <script src="../vendor/charts.js"></script>
+  <script src="../shared/seed-snapshot.js"></script>
+  <script>
+    (() => {
+      const slides = [...document.querySelectorAll('.slide')];
+      const prev = document.getElementById('prev-slide');
+      const next = document.getElementById('next-slide');
+      const counter = document.getElementById('slide-counter');
+      let idx = 0;
+
+      function renderChartsIfVisible() {
+        if (idx !== 4 || !window.Charts || !window.__ISLAND_FRESH_SEED__) return;
+        const an = window.__ISLAND_FRESH_SEED__.analytics;
+        const revEl = document.getElementById('slide-rev-chart');
+        if (revEl) {
+          Charts.bars(revEl, {
+            height: 185,
+            labels: an.dailySeries.map((d) => d.date.slice(5)),
+            values: an.dailySeries.map((d) => d.revenue),
+            format: (v) => 'J$' + Math.round(v).toLocaleString(),
+            tickFormat: (v) => 'J$' + Math.round(v / 1000) + 'k'
+          });
+        }
+        const catEl = document.getElementById('slide-cat-chart');
+        if (catEl) {
+          Charts.barList(
+            catEl,
+            an.categoryBreakdown.slice(0, 5).map((c) => ({ label: c.category, value: c.revenue })),
+            { format: (v) => 'J$' + Math.round(v).toLocaleString(), thin: true }
+          );
+        }
+      }
+
+      function go(n) {
+        idx = Math.max(0, Math.min(slides.length - 1, n));
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+        prev.disabled = idx === 0;
+        next.disabled = idx === slides.length - 1;
+        counter.textContent = `Slide ${idx + 1} of ${slides.length}`;
+        renderChartsIfVisible();
+      }
+
+      prev.addEventListener('click', () => go(idx - 1));
+      next.addEventListener('click', () => go(idx + 1));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') go(idx + 1);
+        if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(idx - 1);
+      });
+    })();
+  </script>
+</body>
+</html>
