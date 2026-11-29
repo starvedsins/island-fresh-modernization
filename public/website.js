@@ -193,54 +193,82 @@
     renderPickupSlip();
   }
 
-  // 4. Coupon Pre-Order Form Validation (ui-ux-pro-max accessible error summary + inline aria-describedby)
+  // 4. Coupon Pre-Order Form Validation (modern-web-guidance accessible-error-announcement: dynamic aria-describedby + polite live summary)
   function wireCouponForm() {
     const form = document.getElementById('coupon-preorder-form');
     if (!form) return;
 
+    const hasUserInvalid = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('selector(:user-invalid)');
+    const summary = document.getElementById('coupon-error-summary');
+    const confirmBox = document.getElementById('coupon-confirmation');
+    const nameInput = document.getElementById('cp-name');
+    const phoneInput = document.getElementById('cp-phone');
+    const windowSelect = document.getElementById('cp-window');
+    const notesInput = document.getElementById('cp-notes');
+    const consentInput = document.getElementById('cp-consent');
+
+    function setFieldError(input, msg) {
+      const errId = input.dataset.error;
+      const errEl = errId ? document.getElementById(errId) : null;
+      input.setAttribute('aria-invalid', 'true');
+      if (!hasUserInvalid) input.classList.add('user-invalid-fallback');
+      if (errEl) {
+        errEl.textContent = msg;
+        errEl.hidden = false;
+        input.setAttribute('aria-describedby', errId);
+      }
+    }
+
+    function clearFieldError(input) {
+      const errId = input.dataset.error;
+      const errEl = errId ? document.getElementById(errId) : null;
+      input.setAttribute('aria-invalid', 'false');
+      input.removeAttribute('aria-describedby');
+      input.classList.remove('user-invalid-fallback');
+      if (errEl) {
+        errEl.textContent = '';
+        errEl.hidden = true;
+      }
+    }
+
+    [nameInput, phoneInput].forEach((inp) => {
+      inp?.addEventListener('input', () => {
+        if (inp.getAttribute('aria-invalid') === 'true' && inp.value.trim()) clearFieldError(inp);
+      });
+    });
+    consentInput?.addEventListener('change', () => {
+      if (consentInput.getAttribute('aria-invalid') === 'true' && consentInput.checked) clearFieldError(consentInput);
+    });
+
     form.addEventListener('submit', async (ev) => {
       ev.preventDefault();
-      const summary = document.getElementById('coupon-error-summary');
-      const confirmBox = document.getElementById('coupon-confirmation');
-      const nameInput = document.getElementById('cp-name');
-      const phoneInput = document.getElementById('cp-phone');
-      const windowSelect = document.getElementById('cp-window');
-      const notesInput = document.getElementById('cp-notes');
-      const consentInput = document.getElementById('cp-consent');
-
-      const nameErr = document.getElementById('cp-name-err');
-      const phoneErr = document.getElementById('cp-phone-err');
-      const consentErr = document.getElementById('cp-consent-err');
-
-      [nameErr, phoneErr, consentErr].forEach((el) => { el.hidden = true; el.textContent = ''; });
+      [nameInput, phoneInput, consentInput].forEach((inp) => inp && clearFieldError(inp));
       summary.hidden = true;
+      summary.textContent = '';
       confirmBox.hidden = true;
 
       const errors = [];
       if (!nameInput.value.trim()) {
         const msg = 'Enter your name or cookshop name so we can label your bag.';
-        nameErr.textContent = msg;
-        nameErr.hidden = false;
-        errors.push({ id: 'cp-name', msg });
+        setFieldError(nameInput, msg);
+        errors.push({ input: nameInput, id: 'cp-name', msg });
       }
       if (!phoneInput.value.trim()) {
         const msg = 'Enter a contact phone number (for example +1 876 555 0199).';
-        phoneErr.textContent = msg;
-        phoneErr.hidden = false;
-        errors.push({ id: 'cp-phone', msg });
+        setFieldError(phoneInput, msg);
+        errors.push({ input: phoneInput, id: 'cp-phone', msg });
       }
       if (!consentInput.checked) {
         const msg = 'Tick the opt-in consent box before submitting your contact number.';
-        consentErr.textContent = msg;
-        consentErr.hidden = false;
-        errors.push({ id: 'cp-consent', msg });
+        setFieldError(consentInput, msg);
+        errors.push({ input: consentInput, id: 'cp-consent', msg });
       }
 
       if (errors.length > 0) {
         summary.innerHTML = `Please check ${errors.length} field${errors.length > 1 ? 's' : ''}: ` +
           errors.map((e) => `<a href="#${e.id}" style="color:inherit;text-decoration:underline">${escapeHtml(e.msg)}</a>`).join(' · ');
         summary.hidden = false;
-        summary.focus();
+        errors[0].input.focus();
         return;
       }
 

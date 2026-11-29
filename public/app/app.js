@@ -62,19 +62,18 @@
   }
 
   function openModal(title, bodyHtml) {
-    const backdrop = document.getElementById('ops-modal-backdrop');
+    const dialog = document.getElementById('ops-modal-dialog');
     const titleEl = document.getElementById('ops-modal-title');
     const bodyEl = document.getElementById('ops-modal-body');
-    if (!backdrop || !titleEl || !bodyEl) return;
+    if (!dialog || !titleEl || !bodyEl) return;
     titleEl.textContent = title;
     bodyEl.innerHTML = bodyHtml;
-    backdrop.hidden = false;
-    document.getElementById('ops-modal-close')?.focus();
+    if (!dialog.open) dialog.showModal();
   }
 
   function closeModal() {
-    const backdrop = document.getElementById('ops-modal-backdrop');
-    if (backdrop) backdrop.hidden = true;
+    const dialog = document.getElementById('ops-modal-dialog');
+    if (dialog?.open) dialog.close();
   }
 
   function ensureAllowedView() {
@@ -381,7 +380,7 @@
             <span class="ops-card-meta">Tap row or + Add to ring up</span>
           </div>
 
-          <div class="pos-toolbar">
+          <search class="pos-toolbar">
             <label for="pos-search-input" class="sr-only">Scan barcode or search product</label>
             <input
               id="pos-search-input"
@@ -391,7 +390,7 @@
               value="${esc(posSearch)}"
               placeholder="Scan barcode (e.g. 742100010028) or type item name…"
             >
-          </div>
+          </search>
 
           <div class="pos-cat-bar" role="tablist" aria-label="Product category">
             <button type="button" class="pos-cat-chip ${posCategory === 'all' ? 'is-active' : ''}" data-pos-cat="all">All aisles</button>
@@ -568,7 +567,7 @@
               </tr>
             </thead>
             <tbody>
-              ${[...db.transactions].slice(-6).reverse().map((tx) => `
+              ${db.transactions.slice(-6).toReversed().map((tx) => `
                 <tr>
                   <td>
                     <span class="mono-id">${esc(tx.receiptNo)}</span>
@@ -661,10 +660,10 @@
       <section class="ops-card" aria-labelledby="inv-table-heading">
         <div class="ops-card-head">
           <h2 id="inv-table-heading">Product master (${rows.length} shown)</h2>
-          <div style="width:min(320px,100%)">
+          <search style="width:min(320px,100%)">
             <label for="inv-search-input" class="sr-only">Filter inventory</label>
             <input id="inv-search-input" class="ops-input" type="search" value="${esc(invSearch)}" placeholder="Filter by SKU, barcode, name, aisle…">
-          </div>
+          </search>
         </div>
 
         <div class="ops-table-wrap">
@@ -745,7 +744,7 @@
               </tr>
             </thead>
             <tbody>
-              ${[...db.movements].slice(-12).reverse().map((m) => `
+              ${db.movements.slice(-12).toReversed().map((m) => `
                 <tr>
                   <td>
                     <span class="mono-id">${esc(m.id)}</span>
@@ -1610,7 +1609,7 @@
         </div>
       </div>
       <div style="margin-top:14px;display:flex;justify-content:flex-end;gap:8px">
-        <button type="button" class="ops-secondary-btn" onclick="window.print()">Print Receipt</button>
+        <button type="button" class="ops-secondary-btn" data-print-action>Print Receipt</button>
         <button type="button" class="ops-primary-btn" id="modal-done-btn">Done</button>
       </div>
     `);
@@ -1748,11 +1747,11 @@
         </p>
         <div class="form-field">
           <label for="nc-name">Customer name (Synthetic demo data only)</label>
-          <input id="nc-name" class="ops-input" type="text" required placeholder="e.g. Nadine Clarke (Demo)">
+          <input id="nc-name" class="ops-input" type="text" autocomplete="name" required placeholder="e.g. Nadine Clarke (Demo)">
         </div>
         <div class="form-field">
           <label for="nc-phone">Phone number (+1 876)</label>
-          <input id="nc-phone" class="ops-input" type="tel" required placeholder="+1 (876) 555-0277">
+          <input id="nc-phone" class="ops-input" type="tel" autocomplete="tel" required placeholder="+1 (876) 555-0277">
         </div>
         <div class="form-field">
           <label for="nc-pref">Shopping / pickup note (Optional)</label>
@@ -1820,7 +1819,7 @@
       <pre class="receipt-paper" style="white-space:pre-wrap;margin:0">${esc(summaryText)}</pre>
       <div style="margin-top:14px;display:flex;justify-content:flex-end;gap:8px">
         <button type="button" class="ops-secondary-btn" id="copy-digest-btn">Copy Digest</button>
-        <button type="button" class="ops-primary-btn" onclick="window.print()">Print Closeout</button>
+        <button type="button" class="ops-primary-btn" data-print-action>Print Closeout</button>
       </div>
     `);
     document.getElementById('copy-digest-btn')?.addEventListener('click', () => {
@@ -1900,6 +1899,7 @@
     });
     sInp?.addEventListener('keydown', (ev) => {
       if (ev.key === 'Enter') {
+        if (ev.isComposing || ev.keyCode === 229) return;
         const q = posSearch.trim();
         const exact = db.products.find((p) => p.active && (p.barcode === q || p.sku.toLowerCase() === q.toLowerCase()));
         if (exact) {
@@ -2143,13 +2143,13 @@
       (posInp || globalJump)?.focus();
     }
     if (ev.key === 'Escape') {
-      closeModal();
       closeMobileSidebar();
     }
   });
 
   globalJump?.addEventListener('keydown', (ev) => {
     if (ev.key === 'Enter' && globalJump.value.trim()) {
+      if (ev.isComposing || ev.keyCode === 229) return;
       const val = globalJump.value.trim();
       globalJump.value = '';
       if (ROLE_VIEWS[role]?.includes('pos')) {
@@ -2179,13 +2179,29 @@
   document.getElementById('mobile-nav-close')?.addEventListener('click', closeMobileSidebar);
   sbBackdrop?.addEventListener('click', closeMobileSidebar);
 
+  const opsModal = document.getElementById('ops-modal-dialog');
   document.getElementById('ops-modal-close')?.addEventListener('click', closeModal);
-  document.getElementById('ops-modal-backdrop')?.addEventListener('click', (ev) => {
-    if (ev.target.id === 'ops-modal-backdrop') closeModal();
-  });
+  if (opsModal && !('closedBy' in HTMLDialogElement.prototype)) {
+    let pointerDownOutside = false;
+    const isOutsideModal = (ev) => {
+      const r = opsModal.getBoundingClientRect();
+      return ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom;
+    };
+    opsModal.addEventListener('pointerdown', (ev) => {
+      pointerDownOutside = ev.target === opsModal && isOutsideModal(ev);
+    });
+    opsModal.addEventListener('pointerup', (ev) => {
+      if (pointerDownOutside && ev.target === opsModal && isOutsideModal(ev)) opsModal.close();
+      pointerDownOutside = false;
+    });
+  }
 
   // Delegated view actions
   document.addEventListener('click', async (ev) => {
+    if (ev.target.closest('[data-print-action]')) {
+      window.print();
+      return;
+    }
     const gotoBtn = ev.target.closest('[data-goto]');
     if (gotoBtn) {
       activeView = gotoBtn.dataset.goto;

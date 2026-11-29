@@ -36,6 +36,7 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  interpolate-size: allow-keywords;
 }
 
 *, *::before, *::after {
@@ -598,6 +599,31 @@ textarea {
 
 .aisle-bar {
   background-color: var(--bg);
+}
+
+:is(.aisle-bar, .faq-item) > summary::marker {
+  content: "";
+}
+
+:is(.aisle-bar, .faq-item)::details-content {
+  overflow: clip;
+  contain: layout;
+}
+
+:is(.aisle-bar, .faq-item):not([open])::details-content {
+  block-size: 0;
+}
+
+:is(.aisle-bar, .faq-item)[open]::details-content {
+  block-size: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.aisle-bar, .faq-item)::details-content {
+    transition:
+      block-size 220ms var(--ease-out),
+      content-visibility 220ms allow-discrete;
+  }
 }
 
 .aisle-bar:not([open]) .aisle-panel {
@@ -1193,6 +1219,12 @@ textarea {
   text-transform: uppercase;
   cursor: pointer;
   transition: transform 140ms var(--ease-out), background-color 140ms ease;
+}
+
+.coupon-field input:is(:user-invalid, .user-invalid-fallback),
+.coupon-consent input[type="checkbox"]:is(:user-invalid, .user-invalid-fallback) {
+  outline: 2px solid #ffd7d9;
+  outline-offset: -2px;
 }
 
 .form-error-summary {

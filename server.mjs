@@ -155,9 +155,9 @@ export function computeAnalyticsAndForecasts(rawDb, { days = 28, category = 'all
   }
 
   const allPerf = [...perfMap.values()];
-  const topMovers = [...allPerf].sort((a, b) => b.revenue - a.revenue).slice(0, 8);
-  const slowMovers = [...allPerf]
-    .sort((a, b) => a.unitsSold - b.unitsSold || b.qtyOnHand - a.qtyOnHand)
+  const topMovers = allPerf.toSorted((a, b) => b.revenue - a.revenue).slice(0, 8);
+  const slowMovers = allPerf
+    .toSorted((a, b) => a.unitsSold - b.unitsSold || b.qtyOnHand - a.qtyOnHand)
     .slice(0, 6)
     .map((item) => {
       const p = prodMap.get(item.productId);

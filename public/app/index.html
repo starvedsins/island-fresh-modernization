@@ -114,7 +114,7 @@
           <span class="ops-env-pill">SYNTHETIC DEMO DATA · JMD (J$)</span>
         </div>
 
-        <div class="ops-search-wrap">
+        <search class="ops-search-wrap">
           <label for="global-sku-jump" class="sr-only">Quick jump to product or barcode</label>
           <svg class="ops-search-icon" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L18 18"/></svg>
           <input
@@ -124,7 +124,7 @@
             placeholder="Scan barcode or search SKU / item (press / to focus)…"
             autocomplete="off"
           >
-        </div>
+        </search>
 
         <div class="ops-topbar-right">
           <button type="button" id="offline-toggle-btn" class="ops-util-btn" title="Simulate internet outage and local POS queue">
@@ -148,18 +148,16 @@
     </div>
   </div>
 
-  <!-- MODAL CONTAINER (Receipt, Delivery Receiving, New PO, Opt-in Customer, Daily Closeout Digest) -->
-  <div id="ops-modal-backdrop" class="ops-modal-backdrop" hidden>
-    <div id="ops-modal-dialog" class="ops-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="ops-modal-title">
-      <div class="ops-modal-header">
-        <h2 id="ops-modal-title">Details</h2>
-        <button type="button" id="ops-modal-close" class="ops-icon-btn" aria-label="Close dialog">
-          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>
-        </button>
-      </div>
-      <div id="ops-modal-body" class="ops-modal-body"></div>
+  <!-- NATIVE MODAL DIALOG (Receipt, Delivery Receiving, New PO, Opt-in Customer, Daily Closeout Digest) -->
+  <dialog id="ops-modal-dialog" class="ops-modal-dialog" closedby="any" aria-labelledby="ops-modal-title">
+    <div class="ops-modal-header">
+      <h2 id="ops-modal-title">Details</h2>
+      <button type="button" id="ops-modal-close" class="ops-icon-btn" aria-label="Close dialog">
+        <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>
+      </button>
     </div>
-  </div>
+    <div id="ops-modal-body" class="ops-modal-body"></div>
+  </dialog>
 
   <script src="../vendor/charts.js"></script>
   <script src="../shared/seed-snapshot.js"></script>

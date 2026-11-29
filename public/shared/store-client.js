@@ -86,7 +86,7 @@
       if (saved && Array.isArray(saved.products)) return saved;
     } catch {}
     if (window.__ISLAND_FRESH_SEED__?.db) {
-      const fresh = JSON.parse(JSON.stringify(window.__ISLAND_FRESH_SEED__.db));
+      const fresh = structuredClone(window.__ISLAND_FRESH_SEED__.db);
       try { localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(fresh)); } catch {}
       return fresh;
     }
@@ -98,7 +98,7 @@
   }
 
   function redactDb(rawDb, role) {
-    const clone = JSON.parse(JSON.stringify(rawDb));
+    const clone = structuredClone(rawDb);
     if (role !== 'manager') {
       clone.products = clone.products.map(({ cost, ...r }) => r);
       clone.transactions = clone.transactions.map(({ costTotal, lineItems, ...r }) => ({
@@ -190,9 +190,9 @@
       }
     }
     const allPerf = [...perfMap.values()];
-    const topMovers = [...allPerf].sort((a, b) => b.revenue - a.revenue).slice(0, 8);
-    const slowMovers = [...allPerf]
-      .sort((a, b) => a.unitsSold - b.unitsSold || b.qtyOnHand - a.qtyOnHand)
+    const topMovers = allPerf.toSorted((a, b) => b.revenue - a.revenue).slice(0, 8);
+    const slowMovers = allPerf
+      .toSorted((a, b) => a.unitsSold - b.unitsSold || b.qtyOnHand - a.qtyOnHand)
       .slice(0, 6)
       .map((item) => {
         const p = prodMap.get(item.productId);
@@ -322,7 +322,7 @@
     const localDb = getLocalDb();
 
     if (path.startsWith('/api/reset')) {
-      const fresh = JSON.parse(JSON.stringify(window.__ISLAND_FRESH_SEED__.db));
+      const fresh = structuredClone(window.__ISLAND_FRESH_SEED__.db);
       saveLocalDb(fresh);
       return { ok: true };
     }

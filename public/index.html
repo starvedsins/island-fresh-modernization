@@ -117,6 +117,7 @@
                 width="1920"
                 height="1440"
                 alt="Schoolchildren and route taxis outside St. Jago de la Vega Cathedral in Spanish Town, St. Catherine"
+                fetchpriority="high"
                 decoding="async"
                 class="drift-photo"
               >
@@ -136,7 +137,7 @@
             Live shelf quantities synced directly with our in-store POS demo. Tap any item to add it to your Burke Road pickup slip. This promotional catalogue reserves bags for store pickup rather than online card checkout.
           </p>
 
-          <div class="catalogue-controls" data-ui>
+          <search class="catalogue-controls" data-ui>
             <label for="catalogue-search" class="sr-only">Search grocery items by name or category</label>
             <input
               id="catalogue-search"
@@ -150,7 +151,7 @@
               <button type="button" class="filter-chip" data-stock-filter="in">In stock</button>
               <button type="button" class="filter-chip" data-stock-filter="low">Low stock alert</button>
             </div>
-          </div>
+          </search>
 
           <div id="aisle-bars-root" class="aisle-bars-stack" aria-live="polite">
             <!-- Populated immediately from live POS/Inventory dataset (with static seed fallback) -->
@@ -353,17 +354,17 @@
           <div class="coupon-perforation" aria-hidden="true"></div>
 
           <form id="coupon-preorder-form" class="coupon-right" novalidate>
-            <div id="coupon-error-summary" class="form-error-summary" role="alert" tabindex="-1" hidden></div>
+            <div id="coupon-error-summary" class="form-error-summary" aria-live="polite" aria-atomic="true" tabindex="-1" hidden></div>
 
             <div class="coupon-field">
               <label for="cp-name" class="sr-only">Your Name or Cookshop Name</label>
-              <input id="cp-name" name="customerName" type="text" required placeholder="Your name (e.g. Marcia / Delroy Cookshop)" aria-describedby="cp-name-err">
+              <input id="cp-name" name="customerName" type="text" autocomplete="name" required aria-invalid="false" data-error="cp-name-err" placeholder="Your name (e.g. Marcia / Delroy Cookshop)">
               <p id="cp-name-err" class="field-err" hidden></p>
             </div>
 
             <div class="coupon-field">
               <label for="cp-phone" class="sr-only">Jamaican Mobile Number (+1 876)</label>
-              <input id="cp-phone" name="customerPhone" type="tel" inputmode="tel" required placeholder="Phone for pickup alert: +1 (876) 555-0199" aria-describedby="cp-phone-err">
+              <input id="cp-phone" name="customerPhone" type="tel" inputmode="tel" autocomplete="tel" required aria-invalid="false" data-error="cp-phone-err" placeholder="Phone for pickup alert: +1 (876) 555-0199">
               <p id="cp-phone-err" class="field-err" hidden></p>
             </div>
 
@@ -383,7 +384,7 @@
             </div>
 
             <label class="coupon-consent" for="cp-consent">
-              <input id="cp-consent" name="consentOptIn" type="checkbox" required aria-describedby="cp-consent-err">
+              <input id="cp-consent" name="consentOptIn" type="checkbox" required aria-invalid="false" data-error="cp-consent-err">
               <span>I consent to Island Fresh using my synthetic demo phone number solely to confirm this pickup order.</span>
             </label>
             <p id="cp-consent-err" class="field-err" hidden></p>

@@ -156,9 +156,9 @@
           <p>Checkout &amp; JMD receipts, automatic stock deduction, offline queue resilience, supplier POs (Owner approval), full/partial receiving, expiry watch &amp; cycle counts.</p>
         </div>
         <div class="btn-row">
-          <a class="hub-btn" href="../app/#pos" onclick="localStorage.setItem('island_fresh_active_role_v1','cashier')">Launch as Cashier</a>
-          <a class="hub-btn secondary" href="../app/#purchasing" onclick="localStorage.setItem('island_fresh_active_role_v1','clerk')">Launch as Stock Clerk</a>
-          <a class="hub-btn secondary" href="../app/#overview" onclick="localStorage.setItem('island_fresh_active_role_v1','manager')">Launch as Manager</a>
+          <a class="hub-btn" href="../app/#pos" data-role-preset="cashier">Launch as Cashier</a>
+          <a class="hub-btn secondary" href="../app/#purchasing" data-role-preset="clerk">Launch as Stock Clerk</a>
+          <a class="hub-btn secondary" href="../app/#overview" data-role-preset="manager">Launch as Manager</a>
         </div>
       </article>
 
@@ -169,7 +169,7 @@
         </div>
         <div class="btn-row">
           <a class="hub-btn" href="../whatsapp/">Open WhatsApp Sandbox</a>
-          <a class="hub-btn secondary" href="../app/#whatsapp-queue" onclick="localStorage.setItem('island_fresh_active_role_v1','manager')">Staff Pickup Queue</a>
+          <a class="hub-btn secondary" href="../app/#whatsapp-queue" data-role-preset="manager">Staff Pickup Queue</a>
         </div>
       </article>
 
@@ -179,7 +179,7 @@
           <p>28-day &amp; filtered JMD revenue, realized margins (Manager-only), top &amp; slow movers, category breakdown, cycle-count accuracy %, actionable insights &amp; CSV export.</p>
         </div>
         <div class="btn-row">
-          <a class="hub-btn" href="../app/#analytics" onclick="localStorage.setItem('island_fresh_active_role_v1','manager')">Open MIS Dashboard</a>
+          <a class="hub-btn" href="../app/#analytics" data-role-preset="manager">Open MIS Dashboard</a>
         </div>
       </article>
 
@@ -189,7 +189,7 @@
           <p>Weighted 6-day demand forecast with dashed projection, priority reorder recommendations (Owner approval required), ABC Pareto tiers, Market-Basket pairs &amp; Daily Digest.</p>
         </div>
         <div class="btn-row">
-          <a class="hub-btn" href="../app/#forecasting" onclick="localStorage.setItem('island_fresh_active_role_v1','manager')">Open AI Forecast &amp; ABC</a>
+          <a class="hub-btn" href="../app/#forecasting" data-role-preset="manager">Open AI Forecast &amp; ABC</a>
           <a class="hub-btn secondary" href="../slides/">Presentation Slide Deck</a>
         </div>
       </article>
@@ -207,5 +207,14 @@
       </ul>
     </section>
   </main>
+  <script>
+    document.addEventListener('click', (ev) => {
+      const link = ev.target.closest('[data-role-preset]');
+      if (!link) return;
+      try {
+        localStorage.setItem('island_fresh_active_role_v1', link.dataset.rolePreset);
+      } catch {}
+    });
+  </script>
 </body>
 </html>
