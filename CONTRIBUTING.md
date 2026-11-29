@@ -55,7 +55,10 @@ Each surface lives in its own folder so multiple group members can edit in paral
    git commit -m "Describe your update"
    git push -u origin feat/your-name-change
    ```
-   GitHub Actions automatically runs `verify-all.mjs` on every PR, and merging into `main` automatically updates the live **GitHub Pages** deployment!
+   Push your branch and open a Pull Request on GitHub. Whenever changes are merged into `main`, any collaborator can publish the updated live demo to GitHub Pages with:
+   ```bash
+   node scripts/deploy-pages.mjs
+   ```
 
 ---
 

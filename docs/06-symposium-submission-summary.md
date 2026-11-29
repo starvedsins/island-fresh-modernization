@@ -32,7 +32,9 @@ Once the local server is started (`node server.mjs`), open any link below in you
 
 | Surface / Deliverable | Local URL | Notes & Demo Credentials |
 |---|---|---|
-| **Evaluator Launchpad Hub** | `http://localhost:3000/hub/` | One-click access to all 6 technologies, role presets, and docs |
+| **Public GitHub Repository** | `https://github.com/starvedsins/island-fresh-modernization` | Open-source repo for multi-developer collaboration |
+| **Live Hosted Launchpad Hub** | `https://starvedsins.github.io/island-fresh-modernization/hub/` | Live on GitHub Pages — shareable directly with colleagues & judges |
+| **Evaluator Launchpad Hub (Local)** | `http://localhost:3000/hub/` | One-click access to all 6 technologies, role presets, and docs |
 | **Promotional & Catalogue Website** | `http://localhost:3000/` | Live 10-aisle stock badges, pickup slip, FAQ, pre-order coupon |
 | **Grounded AI Customer Chatbot** | `http://localhost:3000/#assistant` | Includes 5 1-click symposium test chips + staff escalation |
 | **Store Operations App (POS & Inventory)** | `http://localhost:3000/app/` | Switch roles anytime in top-left dropdown: **Marcia Campbell (Owner/Manager)**, **Keisha Brown (Cashier)**, **Andre Daley (Stock Clerk)** |
