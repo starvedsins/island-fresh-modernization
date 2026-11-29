@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: island-fresh-modernization
+    runtime: node
+    plan: free
+    buildCommand: node data/seed-generator.mjs
+    startCommand: node server.mjs
+    envVars:
+      - key: NODE_ENV
+        value: production

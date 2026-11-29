@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f8f7">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131416">
+  <title>Island Fresh Operations — POS, Inventory, Analytics &amp; Forecasting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../vendor/app.css">
+  <link rel="stylesheet" href="./app-custom.css">
+</head>
+<body>
+  <div class="ops-frame">
+    <!-- L-SHAPED TINTED CHROME: SIDEBAR -->
+    <aside id="ops-sidebar" class="ops-sidebar" aria-label="Store operations navigation">
+      <div class="ops-brand-row">
+        <a href="../app/#overview" class="ops-brand-mark">
+          <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+            <rect x="0" y="0" width="26" height="26" rx="5" fill="#06525c"/>
+            <rect x="5" y="5" width="5" height="16" fill="#f7f9f8"/>
+            <rect x="13" y="5" width="8" height="5" fill="#f7f9f8"/>
+            <rect x="13" y="12" width="6" height="4" fill="#f7f9f8"/>
+          </svg>
+          <div>
+            <span class="ops-brand-name">Island Fresh Ops</span>
+            <span class="ops-brand-scope">42 Burke Rd · Demo DB</span>
+          </div>
+        </a>
+        <button type="button" id="mobile-nav-close" class="mobile-only-btn" aria-label="Close navigation">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>
+        </button>
+      </div>
+
+      <!-- Role Switcher (RBAC Demo Control) -->
+      <div class="ops-role-box">
+        <label for="role-select" class="ops-role-label">Active Staff Role (Demo RBAC)</label>
+        <select id="role-select" class="ops-select">
+          <option value="manager">Marcia Campbell · Owner/Manager</option>
+          <option value="cashier">Keisha Brown · Cashier</option>
+          <option value="clerk">Andre Daley · Stock Clerk</option>
+        </select>
+        <p id="role-perm-note" class="ops-role-note">Full access: margins, PO approvals, MIS &amp; AI forecast</p>
+      </div>
+
+      <nav class="ops-nav-groups" aria-label="Modules">
+        <div class="ops-nav-group">
+          <span class="ops-group-label">Daily operations</span>
+          <a href="#overview" class="ops-nav-item" data-view="overview" data-roles="manager">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            <span>Store Overview</span>
+          </a>
+          <a href="#pos" class="ops-nav-item" data-view="pos" data-roles="manager,cashier">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 20h10M12 18v2"/></svg>
+            <span>POS Checkout</span>
+          </a>
+          <a href="#whatsapp-queue" class="ops-nav-item" data-view="whatsapp-queue" data-roles="manager,cashier">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20l1.3-5.4A8.4 8.4 0 1 1 21 11.5Z"/></svg>
+            <span>Pickup Queue</span>
+            <span id="nav-badge-wa" class="ops-count-badge num" hidden>0</span>
+          </a>
+        </div>
+
+        <div class="ops-nav-group">
+          <span class="ops-group-label">Stock &amp; suppliers</span>
+          <a href="#inventory" class="ops-nav-item" data-view="inventory" data-roles="manager,cashier,clerk">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 7.3L12 12l8.7-4.7M12 22V12"/></svg>
+            <span>Inventory &amp; Ledger</span>
+          </a>
+          <a href="#purchasing" class="ops-nav-item" data-view="purchasing" data-roles="manager,clerk">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+            <span>POs &amp; Receiving</span>
+            <span id="nav-badge-po" class="ops-count-badge num" hidden>0</span>
+          </a>
+          <a href="#stock-control" class="ops-nav-item" data-view="stock-control" data-roles="manager,clerk">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            <span>Expiry &amp; Cycle Count</span>
+            <span id="nav-badge-exp" class="ops-count-badge num" hidden>0</span>
+          </a>
+        </div>
+
+        <div class="ops-nav-group" id="manager-intel-group">
+          <span class="ops-group-label">Management &amp; AI</span>
+          <a href="#analytics" class="ops-nav-item" data-view="analytics" data-roles="manager">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 19h16M7 15v-5M12 15V7M17 15v-3"/></svg>
+            <span>Analytics (MIS)</span>
+          </a>
+          <a href="#forecasting" class="ops-nav-item" data-view="forecasting" data-roles="manager">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 17l6-6 4 4 7-8"/><path d="M14 7h6v6"/></svg>
+            <span>AI Forecast &amp; ABC</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="ops-sidebar-footer">
+        <a href="../" class="ops-ext-link">Public Store Website →</a>
+        <a href="../whatsapp/" class="ops-ext-link">WhatsApp Sandbox →</a>
+        <a href="../hub/" class="ops-ext-link">Symposium Launchpad →</a>
+        <button type="button" id="reset-demo-btn" class="ops-reset-btn">Reset Seeded Demo Data</button>
+      </div>
+    </aside>
+
+    <div id="mobile-sidebar-backdrop" class="mobile-sidebar-backdrop" hidden></div>
+
+    <!-- MAIN COLUMN: 48px TOP BAR + INSET WHITE SHEET -->
+    <div class="ops-main-col">
+      <header class="ops-topbar">
+        <div class="ops-topbar-left">
+          <button type="button" id="mobile-nav-open" class="mobile-only-btn" aria-label="Open navigation menu">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14"/></svg>
+          </button>
+          <span class="ops-env-pill">SYNTHETIC DEMO DATA · JMD (J$)</span>
+        </div>
+
+        <div class="ops-search-wrap">
+          <label for="global-sku-jump" class="sr-only">Quick jump to product or barcode</label>
+          <svg class="ops-search-icon" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L18 18"/></svg>
+          <input
+            id="global-sku-jump"
+            type="search"
+            enterkeyhint="search"
+            placeholder="Scan barcode or search SKU / item (press / to focus)…"
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="ops-topbar-right">
+          <button type="button" id="offline-toggle-btn" class="ops-util-btn" title="Simulate internet outage and local POS queue">
+            <span id="offline-dot" class="status-dot is-online"></span>
+            <span id="offline-label">Online</span>
+          </button>
+          <button type="button" id="sync-queue-btn" class="ops-primary-btn btn-sm" hidden>
+            Sync Queue (<span id="sync-queue-count" class="num">0</span>)
+          </button>
+        </div>
+      </header>
+
+      <!-- WHITE SHEET INSET 8PX -->
+      <main id="ops-sheet" class="ops-sheet" tabindex="-1">
+        <!-- Global quiet toast/notice bar inside sheet -->
+        <div id="ops-toast" class="ops-toast" role="status" aria-live="polite" hidden></div>
+
+        <!-- VIEW: rendered dynamically by app.js with zero flicker -->
+        <div id="ops-view-root"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL CONTAINER (Receipt, Delivery Receiving, New PO, Opt-in Customer, Daily Closeout Digest) -->
+  <div id="ops-modal-backdrop" class="ops-modal-backdrop" hidden>
+    <div id="ops-modal-dialog" class="ops-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="ops-modal-title">
+      <div class="ops-modal-header">
+        <h2 id="ops-modal-title">Details</h2>
+        <button type="button" id="ops-modal-close" class="ops-icon-btn" aria-label="Close dialog">
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>
+        </button>
+      </div>
+      <div id="ops-modal-body" class="ops-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="../vendor/charts.js"></script>
+  <script src="../shared/seed-snapshot.js"></script>
+  <script src="../shared/store-client.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

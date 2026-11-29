@@ -1,0 +1,7 @@
+node_modules/
+_site/
+.taste-skill/
+.impeccable/
+*.log
+.DS_Store
+Thumbs.db

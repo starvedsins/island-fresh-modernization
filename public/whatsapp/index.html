@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#06525c">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#06525c">
+  <title>WhatsApp Business Pre-Order Sandbox — Island Fresh Grocery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./whatsapp.css">
+</head>
+<body>
+  <header class="wa-topbar">
+    <div class="wa-topbar-left">
+      <a href="../" class="wa-back-link">← Store Website</a>
+      <h1>WhatsApp Business Pre-Order &amp; Staff Handoff Sandbox</h1>
+    </div>
+    <div class="wa-topbar-right">
+      <span class="wa-sim-badge">SIMULATED SANDBOX · NO LIVE META API CONNECTED</span>
+      <a href="../app/#whatsapp-queue" class="wa-pos-link">Open POS App Queue →</a>
+    </div>
+  </header>
+
+  <div class="wa-mobile-tabs" role="tablist" aria-label="Sandbox view">
+    <button type="button" class="wa-mob-tab is-active" data-wa-pane="customer">Customer Chat</button>
+    <button type="button" class="wa-mob-tab" data-wa-pane="staff">Staff Handoff Queue</button>
+  </div>
+
+  <main class="wa-split-stage">
+    <!-- LEFT: Customer WhatsApp Business Chat Simulator -->
+    <section id="pane-customer" class="wa-phone-pane" aria-labelledby="cust-chat-title">
+      <div class="wa-chat-header">
+        <div class="wa-avatar" aria-hidden="true">IF</div>
+        <div>
+          <h2 id="cust-chat-title">Island Fresh Grocery · 42 Burke Rd</h2>
+          <p>Business Account Sandbox · Live Shared Demo Inventory</p>
+        </div>
+      </div>
+
+      <div class="wa-quick-chips" aria-label="Quick customer test enquiries">
+        <button type="button" class="wa-chip" data-wa-msg="What are your opening hours today?">Hours?</button>
+        <button type="button" class="wa-chip" data-wa-msg="Do you have Grace Ackee, Hardough Bread, and Serge Milk in stock?">Check Ackee, Bread &amp; Milk</button>
+        <button type="button" class="wa-chip" data-wa-msg="How much is Counter Flour and Parboiled Rice?">Flour &amp; Rice Price</button>
+        <button type="button" class="wa-chip" id="toggle-preorder-sheet">+ Build Pre-Order Slip</button>
+      </div>
+
+      <div id="wa-chat-stream" class="wa-chat-stream" aria-live="polite"></div>
+
+      <!-- Expandable Pre-Order Builder Sheet inside Customer Simulator -->
+      <form id="wa-preorder-drawer" class="wa-preorder-drawer" hidden novalidate>
+        <div class="wa-drawer-head">
+          <strong>Submit Pickup Pre-Order to Burke Rd Counter</strong>
+          <button type="button" id="close-preorder-sheet" class="wa-link-btn">Close</button>
+        </div>
+
+        <div class="wa-form-grid">
+          <div>
+            <label for="wa-cust-name">Customer Name</label>
+            <input id="wa-cust-name" type="text" required value="Shanice Walters (Demo)">
+          </div>
+          <div>
+            <label for="wa-cust-phone">Mobile (+1 876)</label>
+            <input id="wa-cust-phone" type="tel" required value="+1 (876) 555-0238">
+          </div>
+        </div>
+
+        <div class="wa-form-row">
+          <label for="wa-item-picker">Add item from live POS stock</label>
+          <div style="display:flex;gap:6px">
+            <select id="wa-item-picker" style="flex:1"></select>
+            <button type="button" id="wa-add-item-btn" class="wa-btn-secondary">+ Add</button>
+          </div>
+        </div>
+
+        <ul id="wa-draft-items" class="wa-draft-items"></ul>
+
+        <div class="wa-form-row">
+          <label for="wa-pickup-time">Pickup Window</label>
+          <select id="wa-pickup-time">
+            <option value="Today · Within 45 mins">Today · Within 45 mins</option>
+            <option value="Today · 5:15 p.m. – 6:00 p.m. (Evening Commute)">Today · 5:15 p.m. – 6:00 p.m.</option>
+            <option value="Tomorrow · 8:00 a.m. – 9:00 a.m.">Tomorrow · 8:00 a.m. – 9:00 a.m.</option>
+          </select>
+        </div>
+
+        <label class="wa-consent-line">
+          <input id="wa-consent-chk" type="checkbox" checked required>
+          <span>Opt-in: use my synthetic demo phone number solely for pickup confirmation.</span>
+        </label>
+
+        <button type="submit" class="wa-btn-primary">Send Pre-Order into WhatsApp Thread</button>
+      </form>
+
+      <form id="wa-msg-form" class="wa-composer">
+        <label for="wa-msg-input" class="sr-only">Message Island Fresh</label>
+        <input id="wa-msg-input" type="text" enterkeyhint="send" placeholder="Message Island Fresh (e.g. Do you have yellow yam?)…" autocomplete="off">
+        <button type="submit" class="wa-send-btn">Send</button>
+      </form>
+    </section>
+
+    <!-- RIGHT: Staff Handoff & Stock Reference Inspector -->
+    <section id="pane-staff" class="wa-staff-pane" aria-labelledby="staff-pane-title">
+      <div class="wa-staff-head">
+        <div>
+          <h2 id="staff-pane-title">Counter Staff Handoff &amp; Live Stock Reference</h2>
+          <p>Every pre-order checks live <code>qtyOnHand</code> from the shared POS database before staff confirm pickup.</p>
+        </div>
+      </div>
+
+      <div id="wa-staff-orders" class="wa-staff-orders"></div>
+    </section>
+  </main>
+
+  <script src="../shared/seed-snapshot.js"></script>
+  <script src="../shared/store-client.js"></script>
+  <script src="./whatsapp.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "island-fresh-modernization",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Island Fresh Grocery & Variety Store — Integrated POS, Inventory, Website, AI Chatbot, WhatsApp Sandbox, Analytics & Advisory Forecasting Prototype (CIT3021 / AI in Business Symposium)",
+  "scripts": {
+    "start": "node server.mjs",
+    "seed": "node data/seed-generator.mjs",
+    "verify": "node scripts/verify-all.mjs"
+  }
+}
